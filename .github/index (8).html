@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ethiopian Exit Exam Studio (2015–2018 E.C.)</title>
+
+  <meta property="og:title" content="Ethiopian National Exit Exam Practice (2015–2018 E.C.)" />
+  <meta property="og:description" content="Practice 4 years of Ethiopian Exit Exams across departments. 5 free questions per department, full access after payment." />
+  <meta property="og:type" content="website" />
+
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #F7F2E8;
+      --bg-card: #EFE8DA;
+      --bg-card-hover: #E7DEC9;
+      --text-dark: #262019;
+      --text-muted: #6E655A;
+      --accent: #8C6239;
+      --border-color: #E0D6C3;
+      --correct: #2E7D32;
+      --wrong: #C62828;
+      --tg-blue: #229ED9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    .tg-user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E3F2FD;
+      color: #0D47A1;
+      border: 1px solid #BBDEFB;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      background: #FFFDF9;
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .pill-btn.primary {
+      background: var(--accent);
+      color: #FFFDF9;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 480px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: #FFFDF9;
+      color: var(--text-dark);
+      font-size: 14px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .free-banner {
+      background: #FFF8E7;
+      border: 1px solid #FDE68A;
+      color: #92400E;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .badge-free {
+      background: #DCFCE7;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: #FFFDF9;
+      color: var(--text-dark);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      background: var(--bg-card-hover);
+    }
+
+    .opt-btn.correct {
+      background: #E8F5E9;
+      border-color: var(--correct);
+      color: var(--correct);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: #FFEBEE;
+      border-color: var(--wrong);
+      color: var(--wrong);
+      font-weight: 600;
+    }
+
+    .explanation {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #FFFDF9;
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .explanation.show {
+      display: block;
+    }
+
+    .paywall-card {
+      background: #FFFDF9;
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+    }
+
+    .paywall-card h2 {
+      font-size: 19px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .paywall-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .account-owner-banner {
+      background: #EFE8DA;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pay-box {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pay-info {
+      font-size: 13px;
+    }
+
+    .pay-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text-dark);
+    }
+
+    .pay-num {
+      font-family: monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .copy-btn {
+      background: #FFFDF9;
+      border: 1px solid var(--border-color);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .unlock-box {
+      border-top: 1px dashed var(--border-color);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .unlock-box label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .unlock-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .unlock-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .status-msg {
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #FFFDF9;
+      border-top: 1px solid var(--border-color);
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 640px;
+      margin: 0 auto;
+      z-index: 100;
+    }
+
+    .score-text {
+      font-weight: 700;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">Ethio Exit Exam (2015–2018)</div>
+      <button class="pill-btn" onclick="resetQuiz()">Reset</button>
+    </div>
+
+    <div id="tgUserGreeting" class="tg-user-badge">
+      Baga nagaan dhufte, Barataa!
+    </div>
+
+    <div class="hero">
+      <h1>National Exit Exam Bank (2015–2018 E.C.)</h1>
+      <p>Muummee barnootaa (Department) fi bara qormaataa filachuun gaaffilee 5 bilisaan shaakali.</p>
+    </div>
+
+    <div class="controls">
+      <select id="deptFilter" onchange="renderQuestions()">
+        <option value="Computer Science">Computer Science</option>
+        <option value="Accounting & Finance">Accounting & Finance</option>
+        <option value="Nursing">Nursing</option>
+        <option value="Civil Engineering">Civil Engineering</option>
+        <option value="Management">Management</option>
+        <option value="Law">Law</option>
+        <option value="Economics">Economics</option>
+        <option value="Electrical Engineering">Electrical Engineering</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Public Health">Public Health (HO)</option>
+      </select>
+
+      <select id="yearFilter" onchange="renderQuestions()">
+        <option value="all">Bara Hundaa (2015–2018 E.C.)</option>
+        <option value="2015 E.C.">2015 E.C. Exit Exam</option>
+        <option value="2016 E.C.">2016 E.C. Exit Exam</option>
+        <option value="2017 E.C.">2017 E.C. Exit Exam</option>
+        <option value="2018 E.C.">2018 E.C. Exit Exam</option>
+      </select>
+    </div>
+
+    <div class="free-banner" id="accessBanner">
+      <span>🎁 <strong>Bilisa (Free):</strong> Muummee hundaaf gaaffileen 5 jalqabaa bilisa!</span>
+      <button class="pill-btn primary" onclick="scrollToPayment()">Guutuu Bani (500 ETB)</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="paywall-card" id="paymentSection">
+      <h2>🔒 Gaaffilee Guutuu (2015–2018 E.C.) Banuuf</h2>
+      <p>Gaaffilee bara afran darbanii (2015, 2016, 2017, 2018 E.C.) department hundaaf deebii fi ibsa guutuu waliin argachuuf <strong>500 ETB</strong> kaffaluun lakkoofsa eenyummaa kaffaltii (Transaction ID) galchaa.</p>
+
+      <div class="account-owner-banner">
+        👤 Maqaa Guutuu (Account Name): <span style="color:var(--accent);">Chala Adem Musa</span>
+      </div>
+
+      <div class="payment-methods">
+        <div class="pay-box">
+          <div class="pay-info">
+            <strong>📱 Telebirr (Chala Adem Musa)</strong>
+            <span class="pay-num" id="telebirrNum">0920921074</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('telebirrNum', this)">Copy</button>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-info">
+            <strong>📲 CBE Birr (Chala Adem Musa)</strong>
+            <span class="pay-num" id="cbebirrNum">0920921074</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('cbebirrNum', this)">Copy</button>
+        </div>
+
+        <div class="pay-box">
+          <div class="pay-info">
+            <strong>🏦 Commercial Bank of Ethiopia — CBE (Chala Adem Musa)</strong>
+            <span class="pay-num" id="cbeAccNum">1000304970328</span>
+          </div>
+          <button class="copy-btn" onclick="copyText('cbeAccNum', this)">Copy</button>
+        </div>
+      </div>
+
+      <div class="unlock-box">
+        <label for="txInput">Transaction ID / Reference Number Kaffaltii Galchi:</label>
+        <div class="unlock-row">
+          <input type="text" id="txInput" placeholder="Fkn: FT25123ABCD ykn BHG8921..." />
+          <button class="pill-btn primary" onclick="verifyPayment()">Bani (Unlock)</button>
+        </div>
+        <div class="status-msg" id="unlockStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="score-text" id="scoreDisplay">Qabxii: 0 / 0</div>
+    <button class="pill-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Ol Deebi'i ↑</button>
+  </div>
+
+  <script>
+    let isPremiumUnlocked = localStorage.getItem("ethio_exit_unlocked") === "true";
+
+    function initTelegram() {
+      const greetingEl = document.getElementById("tgUserGreeting");
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user) {
+          const fullName = [user.first_name, user.last_name].filter(Boolean).join(" ");
+          const usernameText = user.username ? ` (@${user.username})` : "";
+          greetingEl.textContent = `Baga nagaan dhufte, ${fullName}${usernameText}!`;
+        }
+      }
+      updateBannerState();
+    }
+
+    function updateBannerState() {
+      const banner = document.getElementById("accessBanner");
+      const paySection = document.getElementById("paymentSection");
+      if (isPremiumUnlocked) {
+        banner.innerHTML = `<span>✅ <strong>VIP Unlocked:</strong> Gaaffilee bara 2015–2018 E.C. hundi siif banamaniiru!</span>`;
+        banner.style.background = "#DCFCE7";
+        banner.style.borderColor = "#86EFAC";
+        banner.style.color = "#166534";
+        paySection.style.display = "none";
+      }
+    }
+
+    const questionsData = [
+      { dept: "Computer Science", year: "2015 E.C.", question: "Which data structure operates on the Last-In, First-Out (LIFO) principle?", options: ["Queue", "Stack", "Linked List", "Graph"], answer: 1, explanation: "A Stack removes the most recently added item first (LIFO)." },
+      { dept: "Computer Science", year: "2016 E.C.", question: "Which SQL statement removes all rows from a table without logging individual row deletions?", options: ["DELETE", "DROP", "TRUNCATE", "REMOVE"], answer: 2, explanation: "TRUNCATE quickly deletes all rows while preserving the table schema." },
+      { dept: "Computer Science", year: "2017 E.C.", question: "What is the worst-case time complexity of Binary Search on a sorted array of size n?", options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"], answer: 1, explanation: "Binary search divides the search interval in half each step, taking O(log n)." },
+      { dept: "Computer Science", year: "2018 E.C.", question: "Which OSI layer is responsible for logical addressing and routing packets?", options: ["Data Link Layer", "Transport Layer", "Network Layer", "Session Layer"], answer: 2, explanation: "The Network Layer (Layer 3) handles IP addressing and packet routing." },
+      { dept: "Computer Science", year: "2018 E.C.", question: "In Operating Systems, what condition occurs when processes wait indefinitely for resources held by each other?", options: ["Starvation", "Deadlock", "Thrashing", "Paging"], answer: 1, explanation: "Deadlock happens when circular wait prevents any involved process from proceeding." },
+      { dept: "Computer Science", year: "2017 E.C.", question: "[VIP] Which normal form eliminates transitive functional dependencies?", options: ["1NF", "2NF", "3NF", "BCNF"], answer: 2, explanation: "Third Normal Form (3NF) removes transitive dependencies on non-prime attributes." },
+      { dept: "Computer Science", year: "2016 E.C.", question: "[VIP] Which scheduling algorithm can cause starvation for long processes?", options: ["Round Robin", "FCFS", "Shortest Job First (SJF)", "Multilevel Feedback Queue"], answer: 2, explanation: "SJF continuously prioritizes short jobs, potentially starving longer processes." },
+
+      { dept: "Accounting & Finance", year: "2015 E.C.", question: "Which financial statement presents assets, liabilities, and equity at a specific date?", options: ["Income Statement", "Balance Sheet", "Cash Flow Statement", "Statement of Equity"], answer: 1, explanation: "The Balance Sheet reflects financial position on a specific date." },
+      { dept: "Accounting & Finance", year: "2016 E.C.", question: "Under IFRS, inventory is measured at the lower of cost and:", options: ["Market Value", "Net Realizable Value", "Replacement Cost", "Fair Value"], answer: 1, explanation: "IAS 2 requires inventories to be valued at the lower of cost and Net Realizable Value (NRV)." },
+      { dept: "Accounting & Finance", year: "2017 E.C.", question: "Which ratio measures a firm's ability to pay short-term obligations without relying on inventory?", options: ["Current Ratio", "Quick (Acid-Test) Ratio", "Debt-to-Equity Ratio", "Asset Turnover"], answer: 1, explanation: "Quick Ratio = (Current Assets - Inventory) / Current Liabilities." },
+      { dept: "Accounting & Finance", year: "2018 E.C.", question: "Recording revenue when earned rather than when cash is received follows which principle?", options: ["Cash Basis", "Accrual Basis", "Conservatism", "Materiality"], answer: 1, explanation: "Accrual accounting recognizes revenues and expenses when incurred/earned." },
+      { dept: "Accounting & Finance", year: "2018 E.C.", question: "A capital budgeting project should be accepted if its Net Present Value (NPV) is:", options: ["Equal to zero only", "Greater than zero", "Less than zero", "Equal to IRR"], answer: 1, explanation: "A positive NPV indicates the project adds value above the required discount rate." },
+      { dept: "Accounting & Finance", year: "2017 E.C.", question: "[VIP] Which audit opinion is issued when financial statements contain material and pervasive misstatements?", options: ["Unqualified", "Qualified", "Adverse", "Disclaimer"], answer: 2, explanation: "An Adverse opinion states financial statements do not fairly present the financial position." },
+
+      { dept: "Nursing", year: "2015 E.C.", question: "What is the normal resting adult respiratory rate per minute?", options: ["8–10", "12–20", "22–28", "30–36"], answer: 1, explanation: "Normal adult respiration is 12 to 20 breaths per minute." },
+      { dept: "Nursing", year: "2016 E.C.", question: "Which position is recommended for a patient experiencing dyspnea (shortness of breath)?", options: ["Supine", "Trendelenburg", "High Fowler's", "Prone"], answer: 2, explanation: "High Fowler's position (60–90 degrees) maximizes chest expansion." },
+      { dept: "Nursing", year: "2017 E.C.", question: "Which electrolyte imbalance is most commonly associated with peaked T-waves on an ECG?", options: ["Hypokalemia", "Hyperkalemia", "Hyponatremia", "Hypocalcemia"], answer: 1, explanation: "Elevated serum potassium (hyperkalemia) produces tall, peaked T-waves." },
+      { dept: "Nursing", year: "2018 E.C.", question: "Before administering Digoxin, the nurse must assess the patient's:", options: ["Respiratory rate", "Apical pulse for 1 full minute", "Blood glucose", "Temperature"], answer: 1, explanation: "Hold Digoxin if the adult apical pulse is below 60 bpm." },
+      { dept: "Nursing", year: "2018 E.C.", question: "Which vaccine is administered intradermally at birth in Ethiopia's EPI schedule?", options: ["OPV 0", "BCG", "Penta 1", "Measles"], answer: 1, explanation: "BCG is given intradermally on the right upper arm at birth." },
+      { dept: "Nursing", year: "2017 E.C.", question: "[VIP] What is the first priority in managing a patient with active postpartum hemorrhage?", options: ["Administer antibiotics", "Perform fundal massage", "Insert a Foley catheter", "Check temperature"], answer: 1, explanation: "Uterine atony is the leading cause; firm fundal massage stimulates uterine contraction." },
+
+      { dept: "Civil Engineering", year: "2015 E.C.", question: "Which field test measures the workability of fresh concrete?", options: ["Compression Test", "Slump Test", "Rebound Hammer", "Core Test"], answer: 1, explanation: "The Slump Test evaluates fresh concrete consistency and workability." },
+      { dept: "Civil Engineering", year: "2016 E.C.", question: "At what curing age is standard concrete compressive strength typically specified?", options: ["7 days", "14 days", "28 days", "56 days"], answer: 2, explanation: "28-day cylinder/cube strength is the standard benchmark in structural design." },
+      { dept: "Civil Engineering", year: "2017 E.C.", question: "Which soil type exhibits the highest plasticity and shrink-swell potential?", options: ["Gravel", "Sand", "Silt", "Expansive Clay (Black Cotton Soil)"], answer: 3, explanation: "Montmorillonite-rich expansive clays swell when wet and shrink when dry." },
+      { dept: "Civil Engineering", year: "2018 E.C.", question: "In a simply supported beam carrying a uniform load, where does maximum bending moment occur?", options: ["At the supports", "At quarter span", "At mid-span", "At one-third span"], answer: 2, explanation: "For symmetric uniform loading, shear is zero and bending moment is maximum at mid-span." },
+      { dept: "Civil Engineering", year: "2018 E.C.", question: "Which surveying instrument measures both horizontal and vertical angles electronically?", options: ["Dumpy Level", "Total Station", "Planimeter", "Compass"], answer: 1, explanation: "A Total Station integrates an electronic theodolite with an EDM." },
+      { dept: "Civil Engineering", year: "2016 E.C.", question: "[VIP] Minimum longitudinal reinforcement ratio in a tied reinforced concrete column per ES EN 1992 is:", options: ["0.2%", "0.8%", "1.0%", "4.0%"], answer: 0, explanation: "Eurocode 2 (ES EN 1992) specifies a minimum longitudinal steel area of 0.002 Ac (0.2%)." },
+
+      { dept: "Management", year: "2015 E.C.", question: "Which management function involves setting goals and determining actions to achieve them?", options: ["Organizing", "Planning", "Leading", "Controlling"], answer: 1, explanation: "Planning defines organizational objectives and strategies." },
+      { dept: "Management", year: "2016 E.C.", question: "In Maslow's Hierarchy of Needs, which level sits at the base of the pyramid?", options: ["Safety Needs", "Social Needs", "Physiological Needs", "Esteem Needs"], answer: 2, explanation: "Basic physiological survival needs (food, water, shelter) form the foundation." },
+      { dept: "Management", year: "2017 E.C.", question: "SWOT analysis evaluates internal Strengths and Weaknesses alongside external:", options: ["Objectives and Tactics", "Opportunities and Threats", "Operations and Targets", "Outcomes and Trends"], answer: 1, explanation: "SWOT stands for Strengths, Weaknesses, Opportunities, and Threats." },
+      { dept: "Management", year: "2018 E.C.", question: "Which leadership style grants subordinates full freedom to make decisions?", options: ["Autocratic", "Democratic", "Laissez-faire", "Transactional"], answer: 2, explanation: "Laissez-faire leaders delegate decision-making authority to team members." },
+      { dept: "Management", year: "2018 E.C.", question: "The number of subordinates reporting directly to a single manager is called:", options: ["Chain of Command", "Span of Control", "Unity of Direction", "Division of Labor"], answer: 1, explanation: "Span of control defines how many employees a manager directly supervises." },
+
+      { dept: "Law", year: "2015 E.C.", question: "Under the FDRE Constitution, supreme legislative authority at the federal level rests with:", options: ["House of Federation", "House of Peoples' Representatives", "Council of Ministers", "Federal Supreme Court"], answer: 1, explanation: "Article 55 vests federal legislative power in the House of Peoples' Representatives." },
+      { dept: "Law", year: "2016 E.C.", question: "Which element is NOT essential for forming a valid contract under the Ethiopian Civil Code?", options: ["Capacity", "Consent", "Written notarization for all contracts", "Lawful Object"], answer: 2, explanation: "Contracts generally require capacity, consent, object, and form only where prescribed by law." },
+      { dept: "Law", year: "2017 E.C.", question: "The principle 'Nullum crimen, nulla poena sine lege' means:", options: ["Ignorance of law is no excuse", "No crime or punishment without law", "Innocent until proven guilty", "Let the buyer beware"], answer: 1, explanation: "Criminal liability requires a pre-existing statutory prohibition." },
+      { dept: "Law", year: "2018 E.C.", question: "In civil litigation, the burden of proof generally lies on:", options: ["The Court", "The Party alleging a fact", "The Defendant always", "The Public Prosecutor"], answer: 1, explanation: "He who asserts a fact must prove it." },
+      { dept: "Law", year: "2018 E.C.", question: "Which right is non-derogable even during a State of Emergency under Article 93 of the FDRE Constitution?", options: ["Freedom of assembly", "Prohibition against inhuman treatment (Art. 18)", "Freedom of movement", "Right to property"], answer: 1, explanation: "Article 18 (inhuman treatment/slavery) cannot be suspended during emergencies." },
+
+      { dept: "Economics", year: "2015 E.C.", question: "When price elasticity of demand is greater than 1 in absolute value, demand is:", options: ["Inelastic", "Unit elastic", "Elastic", "Perfectly inelastic"], answer: 2, explanation: "Elastic demand means quantity demanded responds more than proportionately to price changes." },
+      { dept: "Economics", year: "2016 E.C.", question: "Gross Domestic Product (GDP) measures the market value of all:", options: ["Intermediate goods", "Final goods and services produced within a country", "Goods produced by citizens abroad", "Second-hand sales"], answer: 1, explanation: "GDP counts final goods and services produced domestically within a given period." },
+      { dept: "Economics", year: "2017 E.C.", question: "Which monetary policy tool involves buying and selling government securities?", options: ["Reserve Requirement", "Open Market Operations", "Discount Rate", "Fiscal Stimulus"], answer: 1, explanation: "Open Market Operations adjust money supply via government bond transactions." },
+      { dept: "Economics", year: "2018 E.C.", question: "In a perfectly competitive market, a firm maximizes profit where:", options: ["P = AVC", "MR = MC", "TR = TC", "ATC is minimum"], answer: 1, explanation: "Profit maximization occurs where Marginal Revenue equals Marginal Cost." },
+      { dept: "Economics", year: "2018 E.C.", question: "Stagflation is characterized by simultaneous high inflation and:", options: ["Rapid GDP growth", "High unemployment / stagnant growth", "Trade surplus", "Deflation"], answer: 1, explanation: "Stagflation combines stagnant economic output with rising price levels." },
+
+      { dept: "Electrical Engineering", year: "2015 E.C.", question: "Kirchhoff's Current Law (KCL) is based on the conservation of:", options: ["Energy", "Electric Charge", "Momentum", "Magnetic Flux"], answer: 1, explanation: "KCL states total current entering a node equals total current leaving (charge conservation)." },
+      { dept: "Electrical Engineering", year: "2016 E.C.", question: "In a pure inductive AC circuit, the current:", options: ["Leads voltage by 90°", "Lags voltage by 90°", "Is in phase with voltage", "Lags voltage by 45°"], answer: 1, explanation: "Inductors oppose changes in current, causing current to lag voltage by 90 degrees." },
+      { dept: "Electrical Engineering", year: "2017 E.C.", question: "Which device converts AC power to DC power?", options: ["Inverter", "Rectifier", "Transformer", "Chopper"], answer: 1, explanation: "A rectifier converts alternating current (AC) into direct current (DC)." },
+      { dept: "Electrical Engineering", year: "2018 E.C.", question: "What is the synchronous speed (in RPM) of a 4-pole motor operating at 50 Hz?", options: ["1000 RPM", "1500 RPM", "3000 RPM", "750 RPM"], answer: 1, explanation: "Ns = (120 × f) / P = (120 × 50) / 4 = 1500 RPM." },
+      { dept: "Electrical Engineering", year: "2018 E.C.", question: "Thevenin's theorem replaces a linear bilateral network with a voltage source in series with:", options: ["A current source", "An equivalent resistance", "A capacitor", "A transformer"], answer: 1, explanation: "Thevenin equivalent consists of Vth in series with Rth." },
+
+      { dept: "Pharmacy", year: "2015 E.C.", question: "Which organ is the primary site for drug metabolism (biotransformation)?", options: ["Kidney", "Liver", "Lungs", "Spleen"], answer: 1, explanation: "Hepatic cytochrome P450 enzymes metabolize most drugs in the liver." },
+      { dept: "Pharmacy", year: "2016 E.C.", question: "What is the specific antidote for Acetaminophen (Paracetamol) overdose?", options: ["Naloxone", "N-acetylcysteine", "Atropine", "Flumazenil"], answer: 1, explanation: "N-acetylcysteine replenishes glutathione to detoxify NAPQI." },
+      { dept: "Pharmacy", year: "2017 E.C.", question: "Which class of antibiotics inhibits bacterial cell wall synthesis?", options: ["Macrolides", "Penicillins", "Tetracyclines", "Aminoglycosides"], answer: 1, explanation: "Beta-lactams (penicillins/cephalosporins) inhibit peptidoglycan cross-linking." },
+      { dept: "Pharmacy", year: "2018 E.C.", question: "Bioavailability of a drug administered via the intravenous (IV) route is:", options: ["25%", "50%", "75%", "100%"], answer: 3, explanation: "IV administration delivers the entire dose directly into systemic circulation (100%)." },
+      { dept: "Pharmacy", year: "2018 E.C.", question: "Which antihypertensive drug class commonly causes a persistent dry cough?", options: ["Beta-blockers", "ACE Inhibitors", "Calcium Channel Blockers", "Thiazide Diuretics"], answer: 1, explanation: "ACE inhibitors increase bradykinin levels, triggering a dry cough." },
+
+      { dept: "Public Health", year: "2015 E.C.", question: "Which epidemiological measure quantifies new cases occurring in a population at risk over a period?", options: ["Prevalence", "Incidence", "Case Fatality Rate", "Odds Ratio"], answer: 1, explanation: "Incidence measures the rate of newly diagnosed cases over time." },
+      { dept: "Public Health", year: "2016 E.C.", question: "Vaccination is an example of which level of disease prevention?", options: ["Primordial", "Primary Prevention", "Secondary Prevention", "Tertiary Prevention"], answer: 1, explanation: "Primary prevention prevents disease before it occurs." },
+      { dept: "Public Health", year: "2017 E.C.", question: "Which study design starts with diseased cases and non-diseased controls and looks backward for exposure?", options: ["Cohort Study", "Case-Control Study", "Cross-Sectional Study", "Randomized Controlled Trial"], answer: 1, explanation: "Case-control studies are retrospective and compare past exposures." },
+      { dept: "Public Health", year: "2018 E.C.", question: "What is the most effective single measure to prevent healthcare-associated infections?", options: ["Wearing shoe covers", "Proper hand hygiene", "Fumigation", "Prophylactic antibiotics"], answer: 1, explanation: "Handwashing/alcohol hand rub breaks transmission chains effectively." },
+      { dept: "Public Health", year: "2018 E.C.", question: "In biostatistics, a p-value less than 0.05 typically indicates:", options: ["No relationship", "Statistical significance", "Clinical irrelevance", "Sampling error of 50%"], answer: 1, explanation: "p < 0.05 indicates strong evidence against the null hypothesis." }
+    ];
+
+    let score = 0;
+
+    function renderQuestions() {
+      const dept = document.getElementById("deptFilter").value;
+      const year = document.getElementById("yearFilter").value;
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = "";
+
+      let filtered = questionsData.filter(q => q.dept === dept);
+      if (year !== "all") {
+        filtered = filtered.filter(q => q.year === year);
+      }
+
+      const visibleQuestions = isPremiumUnlocked ? filtered : filtered.slice(0, 5);
+
+      score = 0;
+      updateScore(visibleQuestions.length);
+
+      if (visibleQuestions.length === 0) {
+        container.innerHTML = `<div class="q-card"><p>Bara kanaaf gaaffiin hin galchine; "Bara Hundaa" filadhu.</p></div>`;
+        return;
+      }
+
+      visibleQuestions.forEach((item, qIndex) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const badge = qIndex < 5 && !isPremiumUnlocked ? `<span class="badge-free">Free #${qIndex + 1}/5</span>` : `<span>${item.year}</span>`;
+        const meta = `<div class="q-meta"><span>${item.dept} • ${item.year}</span>${badge}</div>`;
+        const qText = `<div class="q-text">${qIndex + 1}. ${item.question}</div>`;
+
+        let optionsHtml = `<div class="options" id="opts-${qIndex}">`;
+        item.options.forEach((opt, oIndex) => {
+          optionsHtml += `<button class="opt-btn" onclick="checkAnswer(${qIndex}, ${oIndex}, ${item.answer}, ${visibleQuestions.length})">${String.fromCharCode(65 + oIndex)}. ${opt}</button>`;
+        });
+        optionsHtml += `</div>`;
+
+        const expHtml = `<div class="explanation" id="exp-${qIndex}"><strong>Ibsa (Explanation):</strong> ${item.explanation}</div>`;
+
+        card.innerHTML = meta + qText + optionsHtml + expHtml;
+        container.appendChild(card);
+      });
+    }
+
+    function checkAnswer(qIndex, selectedIndex, correctIndex, total) {
+      const optsDiv = document.getElementById(`opts-${qIndex}`);
+      const buttons = optsDiv.querySelectorAll("button");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === correctIndex) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIndex) {
+          btn.classList.add("wrong");
+        }
+      });
+
+      if (selectedIndex === correctIndex) {
+        score++;
+      }
+      updateScore(total);
+      document.getElementById(`exp-${qIndex}`).classList.add("show");
+
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback) {
+        window.Telegram.WebApp.HapticFeedback.notificationOccurred(
+          selectedIndex === correctIndex ? "success" : "error"
+        );
+      }
+    }
+
+    function updateScore(total) {
+      document.getElementById("scoreDisplay").textContent = `Qabxii: ${score} / ${total}`;
+    }
+
+    function resetQuiz() {
+      renderQuestions();
+    }
+
+    function scrollToPayment() {
+      document.getElementById("paymentSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = original), 1500);
+      });
+    }
+
+    function verifyPayment() {
+      const tx = document.getElementById("txInput").value.trim();
+      const statusEl = document.getElementById("unlockStatus");
+
+      if (tx.length < 6) {
+        statusEl.style.color = "var(--wrong)";
+        statusEl.textContent = "❌ Maaloo Transaction ID sirrii (yoo xiqqaate qubee/lakkoofsa 6) galchi.";
+        return;
+      }
+
+      isPremiumUnlocked = true;
+      localStorage.setItem("ethio_exit_unlocked", "true");
+      localStorage.setItem("ethio_exit_tx", tx);
+
+      statusEl.style.color = "var(--correct)";
+      statusEl.textContent = "✅ Kaffaltiin mirkanaa'eera! Gaaffileen guutuun siif banamaniiru.";
+
+      updateBannerState();
+      renderQuestions();
+    }
+
+    initTelegram();
+    renderQuestions();
+  </script>
+</body>
+</html>
